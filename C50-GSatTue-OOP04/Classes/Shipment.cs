@@ -5,7 +5,7 @@ using System.Text;
 
 namespace C50_GSatTue_OOP04.Classes
 {
-    internal class Shipment
+    internal abstract class Shipment
     {
 
         #region Fields
@@ -59,10 +59,12 @@ namespace C50_GSatTue_OOP04.Classes
         }
         public DeliveryAddress Destination { get; set; }
 
-        public virtual decimal EstimatedCost
-        {
-            get => DeliveryFee + (Weight * 5);
-        }
+        //public virtual decimal EstimatedCost
+        //{
+        //    get => DeliveryFee + (Weight * 5);
+        //}
+
+        public abstract decimal EstimatedCost { get; }
 
 
         #endregion
@@ -97,20 +99,21 @@ namespace C50_GSatTue_OOP04.Classes
             return this.DeliveryFee = newFee;
         }
 
-        public virtual void PrintShipment()
-        {
-            Console.WriteLine("===== Shipment Information =====");
+        //public virtual void PrintShipment()
+        //{
+        //    Console.WriteLine("===== Shipment Information =====");
 
-            Console.WriteLine($"Tracking Code: {TrackingCode}");
-            Console.WriteLine($"Description: {Description}");
-            Console.WriteLine($"Weight: {Weight}");
-            Console.WriteLine($"Delivery Fee: {DeliveryFee}");
-            Console.WriteLine($"Destination: {Destination.GetFullAddress()}");
-            Console.WriteLine($"Estimated Cost: {EstimatedCost}");
+        //    Console.WriteLine($"Tracking Code: {TrackingCode}");
+        //    Console.WriteLine($"Description: {Description}");
+        //    Console.WriteLine($"Weight: {Weight}");
+        //    Console.WriteLine($"Delivery Fee: {DeliveryFee}");
+        //    Console.WriteLine($"Destination: {Destination.GetFullAddress()}");
+        //    Console.WriteLine($"Estimated Cost: {EstimatedCost}");
 
-            Console.WriteLine("================================");
-        }
+        //    Console.WriteLine("================================");
+        //}
 
+        public abstract void PrintShipment();
 
         public void WeightUpdate(decimal newWeight)
         {

@@ -1,11 +1,12 @@
-﻿using C50_GSatTue_OOP04.Structs;
+﻿using C50_GSatTue_OOP04.Interfaces;
+using C50_GSatTue_OOP04.Structs;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace C50_GSatTue_OOP04.Classes
 {
-    internal class InternationalShipment : Shipment
+    internal class InternationalShipment : Shipment, ITrackable, IInsurable
     {
 
 
@@ -46,7 +47,7 @@ namespace C50_GSatTue_OOP04.Classes
 			}
 		}
 
-        public override decimal EstimatedCost => base.EstimatedCost + CustomsFee;
+        public override decimal EstimatedCost => DeliveryFee + (Weight * 5) + CustomsFee;
 
         #endregion
 
@@ -71,6 +72,17 @@ namespace C50_GSatTue_OOP04.Classes
         public virtual void GenerateCustomsReport()
         {
             
+        }
+
+        public string GetTrackingStatus()
+        {
+            return $"Shipment {TrackingCode} has been Delivered.";
+        }
+
+
+        public decimal CalculateInsurance()
+        {
+            return 0.12m * EstimatedCost;
         }
 
         #endregion

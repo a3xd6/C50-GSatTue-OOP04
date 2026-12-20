@@ -1,4 +1,5 @@
-﻿using System;
+﻿using C50_GSatTue_OOP04.Interfaces;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -111,6 +112,17 @@ namespace C50_GSatTue_OOP04.Classes
                     return;
                 shipment.PrintShipment();
             }
+        }
+
+        public void PrintTrackingStatuses()
+        {
+            foreach (ITrackable shipment in shipments)
+            {
+                if (shipment is null)
+                    return;
+                Console.WriteLine(shipment.GetTrackingStatus());
+            }
+
         }
 
         #endregion

@@ -12,5 +12,12 @@ namespace C50_GSatTue_OOP04.Classes
         {
 
         }
+
+        public override decimal EstimatedCost => throw new NotImplementedException();
+
+        public override void PrintShipment()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

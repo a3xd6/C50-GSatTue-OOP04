@@ -1,11 +1,12 @@
-﻿using C50_GSatTue_OOP04.Structs;
+﻿using C50_GSatTue_OOP04.Interfaces;
+using C50_GSatTue_OOP04.Structs;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace C50_GSatTue_OOP04.Classes
 {
-    internal class ExpressShipment : Shipment
+    internal class ExpressShipment : Shipment, ITrackable, IInsurable
     {
 
 		#region Constructor
@@ -56,8 +57,20 @@ namespace C50_GSatTue_OOP04.Classes
             Console.WriteLine("================================");
         }
 
-		#endregion
+        public string GetTrackingStatus()
+        {
+            return $"Shipment {TrackingCode} is Out for Delivery.";
+        }
 
 
-	}
+        public decimal CalculateInsurance()
+        {
+            return 0.08m * EstimatedCost;
+        }
+
+
+        #endregion
+
+
+    }
 }

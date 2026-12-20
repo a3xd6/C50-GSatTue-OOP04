@@ -1,6 +1,8 @@
-﻿using System.Diagnostics.Contracts;
+﻿using C50_GSatTue_OOP04.Classes;
+using C50_GSatTue_OOP04.Interfaces;
+using C50_GSatTue_OOP04.Structs;
+using System.Diagnostics.Contracts;
 using System.Threading.Channels;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace C50_GSatTue_OOP04
 {
@@ -42,9 +44,88 @@ namespace C50_GSatTue_OOP04
             #endregion
 
 
+            StandardShipment standard = new StandardShipment("SH001", "LapTop", 8, 50, new DeliveryAddress("Cairo", "el-tahrir", 15));
+            ExpressShipment express = new ExpressShipment("SH002", "TV", 10, 60, 30, new DeliveryAddress("Assuit", "el-gomhoria", 5));
+            InternationalShipment international = new InternationalShipment("SH003", "OPPO-Reno 22", 5, 70, 100, "Italy", new DeliveryAddress("Milano", "el-lazania", 16));
+
+            DeliveryCenter center = new DeliveryCenter();
+
+
+            center.AddShipment(standard);
+            center.AddShipment(express);
+            center.AddShipment(international);
 
 
 
+            Console.WriteLine("================================");
+            Console.WriteLine("Delivery Center");
+            Console.WriteLine("================================");
+            Console.WriteLine();
+
+
+            center.PrintAllShipments();
+            Console.WriteLine();
+            Console.WriteLine();
+
+            Console.WriteLine("================================");
+            Console.WriteLine("Tracking Status");
+            Console.WriteLine("================================");
+            Console.WriteLine();
+            center.PrintTrackingStatuses();
+            Console.WriteLine("================================");
+            Console.WriteLine();
+            Console.WriteLine();
+
+
+            Console.WriteLine("================================");
+            Console.WriteLine("Insurance");
+            Console.WriteLine("================================");
+            Console.WriteLine();
+            Console.Write("Standard Shipment Insurance :");
+            DeliveryReport.PrintInsurance(standard);
+            Console.Write("Express Shipment Insurance :");
+            DeliveryReport.PrintInsurance(express);
+            Console.Write("International Shipment Insurance :");
+            DeliveryReport.PrintInsurance(international);
+            Console.WriteLine("================================");
+
+
+            ITrackable[] trackableShipments =
+            {
+                standard,
+                express,
+                international
+            };
+
+
+            Console.WriteLine();
+            Console.WriteLine();
+            Console.WriteLine("==========================================");
+            Console.WriteLine("Tracking Status (Interface Polymorphism)");
+            Console.WriteLine("==========================================");
+
+            foreach (ITrackable shipment in trackableShipments)
+            {
+                Console.WriteLine(shipment.GetTrackingStatus());
+            }
+
+
+            Console.WriteLine("==========================================");
+            Console.WriteLine("Insurance (Interface Polymorphism)");
+            Console.WriteLine("==========================================");
+            IInsurable[] insurableShipments =
+            {
+                standard,
+                express,
+                international
+            };
+
+            foreach (IInsurable shipment in insurableShipments)
+            {
+                Console.WriteLine(shipment.CalculateInsurance());
+            }
+
+          
         }
     }
 }
